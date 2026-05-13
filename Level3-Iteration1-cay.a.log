@@ -1,0 +1,162 @@
+Level 3 - Iteration 1 Deployment Log
+Student: Ali Cay
+Date: 2026-05-13
+Region: eu-north-1
+Account: 423693204016
+>>> Iteration 1 başlıyor...
+[1/6] Kullanıcı ve VPC bilgileri alınıyor...
+Account: 423693204016 | VPC: vpc-0e71d96958c81668a | Subnet: subnet-0a96354d5eccf4f43
+[2/6] Security Group oluşturuluyor...
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0f3c15739401449e9",
+            "GroupId": "sg-0651d86f5dfb822d0",
+            "GroupOwnerId": "423693204016",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0",
+            "SecurityGroupRuleArn": "arn:aws:ec2:eu-north-1:423693204016:security-group-rule/sgr-0f3c15739401449e9"
+        }
+    ]
+}
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0e2504f95aaa1d908",
+            "GroupId": "sg-0651d86f5dfb822d0",
+            "GroupOwnerId": "423693204016",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIpv4": "0.0.0.0/0",
+            "SecurityGroupRuleArn": "arn:aws:ec2:eu-north-1:423693204016:security-group-rule/sgr-0e2504f95aaa1d908"
+        }
+    ]
+}
+SG_ID: sg-0651d86f5dfb822d0
+[3/6] Key Pair oluşturuluyor...
+Key: cay-a-level3-it1-key.pem
+[4/6] EC2 instance başlatılıyor...
+Instance: i-030ef38456fc2aa10
+Public IP: 16.171.147.35
+[5/6] SSH ile bağlanıp nginx kuruluyor...
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Warning: Permanently added '16.171.147.35' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Amazon Linux 2023 Kernel Livepatch repository   300 kB/s |  38 kB     00:00    
+Dependencies resolved.
+Nothing to do.
+Complete!
+Last metadata expiration check: 0:00:02 ago on Wed May 13 17:19:21 2026.
+Dependencies resolved.
+================================================================================
+ Package               Arch     Version                     Repository     Size
+================================================================================
+Installing:
+ nginx                 x86_64   1:1.28.3-1.amzn2023.0.1     amazonlinux    33 k
+Installing dependencies:
+ generic-logos-httpd   noarch   18.0.0-12.amzn2023.0.3      amazonlinux    19 k
+ gperftools-libs       x86_64   2.9.1-1.amzn2023.0.3        amazonlinux   308 k
+ libunwind             x86_64   1.4.0-5.amzn2023.0.3        amazonlinux    66 k
+ nginx-core            x86_64   1:1.28.3-1.amzn2023.0.1     amazonlinux   688 k
+ nginx-filesystem      noarch   1:1.28.3-1.amzn2023.0.1     amazonlinux   9.8 k
+ nginx-mimetypes       noarch   2.1.49-3.amzn2023.0.3       amazonlinux    21 k
+
+Transaction Summary
+================================================================================
+Install  7 Packages
+
+Total download size: 1.1 M
+Installed size: 3.7 M
+Downloading Packages:
+(1/7): generic-logos-httpd-18.0.0-12.amzn2023.0 473 kB/s |  19 kB     00:00    
+(2/7): libunwind-1.4.0-5.amzn2023.0.3.x86_64.rp 1.4 MB/s |  66 kB     00:00    
+(3/7): gperftools-libs-2.9.1-1.amzn2023.0.3.x86 5.3 MB/s | 308 kB     00:00    
+(4/7): nginx-1.28.3-1.amzn2023.0.1.x86_64.rpm   1.2 MB/s |  33 kB     00:00    
+(5/7): nginx-core-1.28.3-1.amzn2023.0.1.x86_64.  21 MB/s | 688 kB     00:00    
+(6/7): nginx-filesystem-1.28.3-1.amzn2023.0.1.n 412 kB/s | 9.8 kB     00:00    
+(7/7): nginx-mimetypes-2.1.49-3.amzn2023.0.3.no 757 kB/s |  21 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           8.4 MB/s | 1.1 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Running scriptlet: nginx-filesystem-1:1.28.3-1.amzn2023.0.1.noarch        1/7 
+  Installing       : nginx-filesystem-1:1.28.3-1.amzn2023.0.1.noarch        1/7 
+  Installing       : nginx-mimetypes-2.1.49-3.amzn2023.0.3.noarch           2/7 
+  Installing       : libunwind-1.4.0-5.amzn2023.0.3.x86_64                  3/7 
+  Installing       : gperftools-libs-2.9.1-1.amzn2023.0.3.x86_64            4/7 
+  Installing       : nginx-core-1:1.28.3-1.amzn2023.0.1.x86_64              5/7 
+  Installing       : generic-logos-httpd-18.0.0-12.amzn2023.0.3.noarch      6/7 
+  Installing       : nginx-1:1.28.3-1.amzn2023.0.1.x86_64                   7/7 
+  Running scriptlet: nginx-1:1.28.3-1.amzn2023.0.1.x86_64                   7/7 
+  Verifying        : generic-logos-httpd-18.0.0-12.amzn2023.0.3.noarch      1/7 
+  Verifying        : gperftools-libs-2.9.1-1.amzn2023.0.3.x86_64            2/7 
+  Verifying        : libunwind-1.4.0-5.amzn2023.0.3.x86_64                  3/7 
+  Verifying        : nginx-1:1.28.3-1.amzn2023.0.1.x86_64                   4/7 
+  Verifying        : nginx-core-1:1.28.3-1.amzn2023.0.1.x86_64              5/7 
+  Verifying        : nginx-filesystem-1:1.28.3-1.amzn2023.0.1.noarch        6/7 
+  Verifying        : nginx-mimetypes-2.1.49-3.amzn2023.0.3.noarch           7/7 
+
+Installed:
+  generic-logos-httpd-18.0.0-12.amzn2023.0.3.noarch                             
+  gperftools-libs-2.9.1-1.amzn2023.0.3.x86_64                                   
+  libunwind-1.4.0-5.amzn2023.0.3.x86_64                                         
+  nginx-1:1.28.3-1.amzn2023.0.1.x86_64                                          
+  nginx-core-1:1.28.3-1.amzn2023.0.1.x86_64                                     
+  nginx-filesystem-1:1.28.3-1.amzn2023.0.1.noarch                               
+  nginx-mimetypes-2.1.49-3.amzn2023.0.3.noarch                                  
+
+Complete!
+Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
+<h1>Level 3 Iteration 1 - Ali Cay</h1>
+[6/6] Test ve temizlik...
+<h1>Level 3 Iteration 1 - Ali Cay</h1>
+
+YES - Deploy successful
+Temizlik başlıyor...
+{
+    "TerminatingInstances": [
+        {
+            "InstanceId": "i-030ef38456fc2aa10",
+            "CurrentState": {
+                "Code": 32,
+                "Name": "shutting-down"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}
+{
+    "Return": true,
+    "KeyPairId": "key-0b5764eeb16283afe"
+}
+{
+    "Return": true,
+    "GroupId": "sg-0651d86f5dfb822d0"
+}
+Destroy complete!
